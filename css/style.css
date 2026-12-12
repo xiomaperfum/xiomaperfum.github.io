@@ -1,0 +1,4300 @@
+/* ========================================
+   XIOMA PERFUM - ESTILOS
+   ======================================== */
+
+/* === VARIABLES === */
+:root {
+    --color-primary: #C9A96E;
+    --color-primary-light: #E8D5B7;
+    --color-primary-dark: #A68B4B;
+    --color-black: #1A1A1A;
+    --color-dark: #2D2D2D;
+    --color-gray: #6B7280;
+    --color-gray-light: #F5F5F5;
+    --color-white: #FFFFFF;
+    --color-off-white: #FAF9F6;
+    --color-success: #10B981;
+    --color-whatsapp: #25D366;
+    
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Inter', -apple-system, sans-serif;
+    
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+    --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+    --shadow-xl: 0 20px 60px rgba(0,0,0,0.15);
+    
+    --radius-sm: 0px;
+    --radius-md: 2px;
+    --radius-lg: 4px;
+    --radius-full: 9999px;
+    
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* === RESET === */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-black);
+    background-color: var(--color-off-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* === ENLACE DE SALTO (accesibilidad) === */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 8px;
+    z-index: 99999;
+    padding: 12px 20px;
+    background: var(--color-black);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 0 0 6px 6px;
+    text-decoration: none;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* El <main> recibe el foco al usar el skip link, pero no debe mostrar anillo */
+.main:focus {
+    outline: none;
+}
+
+/* === NOVEDADES: distintivo en el menú y aviso de actualización === */
+
+/* Distintivo "NUEVO" junto al enlace del menú */
+.nav__new-badge {
+    display: inline-block;
+    margin-left: 7px;
+    padding: 2px 6px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: linear-gradient(135deg, #c9a96e 0%, #a8853f 100%);
+    border-radius: 20px;
+    vertical-align: middle;
+    white-space: nowrap;
+    animation: nuevoPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes nuevoPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.5); }
+    50% { box-shadow: 0 0 0 5px rgba(201, 169, 110, 0); }
+}
+
+/* --- La opción de novedades NO es una vista del catálogo ---
+   Va separada del resto con una línea divisoria y en color propio, para que se
+   entienda que es otra cosa: un aviso, no una sección de perfumes. */
+.nav__item--novedades {
+    margin-left: 16px;
+    padding-left: 16px;
+    border-left: 1px solid rgba(201, 169, 110, 0.28);
+}
+
+.nav__link--novedades {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    color: var(--color-primary);
+    font-weight: 600;
+    /* Sin el subrayado que marca la vista activa */
+    text-decoration: none;
+}
+
+.nav__link--novedades::after {
+    display: none;
+}
+
+.nav__link--novedades:hover {
+    color: var(--color-primary-dark);
+}
+
+/* En el tema de evento el nav se pone oscuro: el dorado se apaga un poco */
+body[data-event] .nav__link--novedades {
+    color: #e3c98a;
+}
+
+body[data-event] .nav__item--novedades {
+    border-left-color: rgba(227, 201, 138, 0.3);
+}
+
+body[data-event] .nav__link--novedades:hover {
+    color: #f0dcae;
+}
+
+/* En el cajón móvil la separación es horizontal: el enlace va aparte,
+   debajo de las vistas de catálogo */
+@media (max-width: 768px) {
+    .nav__item--novedades {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        margin-top: 8px;
+        padding-top: 8px;
+    }
+
+    body[data-event] .nav__item--novedades {
+        border-top-color: rgba(255, 255, 255, 0.15);
+    }
+}
+
+/* --- Modal de novedades --- */
+.novedades {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483641;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: modalFadeIn 0.2s ease;
+}
+
+.novedades[hidden] {
+    display: none;
+}
+
+.novedades__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.novedades__content {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    animation: modalSlideIn 0.24s ease-out;
+}
+
+.novedades__close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* El header del modal es oscuro: un boton oscuro se perdia. Este es claro. */
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    z-index: 2;
+    transition: var(--transition);
+}
+
+.novedades__close:hover {
+    background: rgba(255, 255, 255, 0.26);
+}
+
+.novedades__header {
+    padding: 34px 30px 24px;
+    background: linear-gradient(135deg, #1a1420 0%, #2a1f38 100%);
+    color: #ffffff;
+}
+
+.novedades__kicker {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #1a1420;
+    background: linear-gradient(135deg, #e3c98a 0%, #c9a96e 100%);
+    border-radius: 20px;
+}
+
+.novedades__titulo {
+    margin: 0 0 8px;
+    font-family: var(--font-display);
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: #ffffff;
+    padding-right: 40px;
+}
+
+.novedades__subtitulo {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.novedades__grupos {
+    padding: 8px 30px 4px;
+}
+
+.novedades__grupo {
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.novedades__grupo:last-child {
+    border-bottom: none;
+}
+
+.novedades__grupo-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.novedades__grupo-icono {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.novedades__lista {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.novedades__item {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--color-gray-dark, #4b5563);
+}
+
+.novedades__item::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.novedades__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px 30px 26px;
+    border-top: 1px solid rgba(0, 0, 0, 0.07);
+    background: rgba(0, 0, 0, 0.02);
+}
+
+.novedades__aviso {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--color-gray);
+    flex: 1 1 200px;
+}
+
+.novedades__cerrar-btn {
+    padding: 13px 26px;
+    min-height: 44px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #1a1a1a;
+    background: linear-gradient(135deg, #c9a96e 0%, #a8853f 100%);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.novedades__cerrar-btn:hover {
+    filter: brightness(1.08);
+}
+
+/* Los flotantes se ocultan mientras el aviso está abierto */
+body.novedades-open .aura-launcher,
+body.novedades-open .whatsapp-float {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    visibility: hidden !important;
+}
+
+@media (max-width: 768px) {
+    .novedades {
+        padding: 0;
+        align-items: flex-end;
+    }
+
+    .novedades__content {
+        max-width: none;
+        max-height: 92vh;
+        border-radius: 20px 20px 0 0;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .novedades__header {
+        padding: 28px 20px 20px;
+    }
+
+    .novedades__grupos {
+        padding: 4px 20px 0;
+    }
+
+    .novedades__footer {
+        padding: 16px 20px calc(20px + env(safe-area-inset-bottom));
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .novedades__cerrar-btn {
+        width: 100%;
+    }
+
+    .nav__new-badge {
+        font-size: 8px;
+        padding: 2px 5px;
+    }
+}
+
+/* === HEADER === */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.9);
+    border-bottom: 1px solid rgba(201, 169, 110, 0.15);
+    transition: var(--transition);
+    /* OJO: no agregar transform/filter/backdrop-filter/will-change aqui.
+       Cualquiera de esos convierte al .header en bloque contenedor de sus
+       descendientes position:fixed, y entonces #nav-overlay (position:fixed;
+       inset:0) se mide contra la caja del header (390x72) en vez del viewport:
+       el menu movil queda solo oscurecido en la franja superior y no se cierra
+       tocando fuera. position:fixed ya sube a su propia capa de composicion. */
+    padding-top: env(safe-area-inset-top);
+}
+
+.header.scrolled {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.header--hidden {
+    transform: translateY(-100%);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header:not(.header--hidden) {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+}
+
+.nav__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1001;
+}
+
+.nav__logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.footer__logo-img {
+    height: 52px;
+}
+
+.nav__logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.nav__logo-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 18px;
+    color: var(--color-black);
+}
+
+.nav__logo-sub {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-primary);
+}
+
+.nav__menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav__list {
+    display: flex;
+    gap: 32px;
+}
+
+.nav__link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-dark);
+    position: relative;
+    padding: 8px 0;
+    transition: var(--transition);
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: var(--transition);
+}
+
+.nav__link:hover,
+.nav__link.active {
+    color: var(--color-primary);
+}
+
+.nav__link:hover::after,
+.nav__link.active::after {
+    width: 100%;
+}
+
+/* Ambos son <button> reales (focalizables por teclado y con nombre accesible),
+   asi que hay que neutralizar el estilo por defecto del user agent */
+.nav__close {
+    display: none;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--color-black);
+}
+
+.nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.nav__toggle {
+    display: none;
+    color: var(--color-black);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 6px;
+}
+
+/* Al ser <button>, el anillo de foco del navegador no debe recortarse */
+.nav__toggle:focus-visible,
+.nav__close:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.nav__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    /* El difuminado de pantalla completa sobre el lienzo de las particulas es de
+       lo mas caro que hay en un telefono debil. En movil el oscurecido basta. */
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+}
+
+.nav__overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* === HERO === */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    /* 'lvh' (viewport grande) y no 'dvh': la unidad dinamica cambia cuando la
+       barra de la URL del celular se esconde al scrollear, y eso estiraba la
+       seccion y empujaba el contenido de abajo. 'lvh' es constante. */
+    min-height: 100lvh;
+    display: flex;
+    align-items: center;
+    /* overflow:hidden removido - causaba clipping del hero__bg */
+    margin-top: 0;
+    /* Nav offset: 72px del .nav + la zona segura del notch en iPhone */
+    padding-top: calc(72px + env(safe-area-inset-top));
+    box-sizing: border-box;
+}
+
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(135deg, #111111 0%, #222222 50%, #111111 100%);
+}
+
+.hero__bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 10% 80%, rgba(201, 169, 110, 0.12) 0%, transparent 60%),
+        radial-gradient(circle at 90% 20%, rgba(201, 169, 110, 0.08) 0%, transparent 60%);
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A96E' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+    min-height: calc(100vh - 72px);
+    padding-top: 10px;
+    padding-bottom: 30px;
+}
+
+.hero__content {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.hero__badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: rgba(201, 169, 110, 0.12);
+    border: 1px solid rgba(201, 169, 110, 0.25);
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-primary-light);
+    margin-bottom: 24px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero__title {
+    font-family: var(--font-display);
+    margin-bottom: 24px;
+}
+
+.hero__title-line {
+    display: block;
+    font-size: clamp(40px, 8vw, 84px);
+    font-weight: 600;
+    color: var(--color-white);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+}
+
+.hero__title-accent {
+    color: var(--color-primary);
+}
+
+.hero__subtitle {
+    font-size: clamp(15px, 1.8vw, 18px);
+    color: rgba(255, 255, 255, 0.65);
+    max-width: 520px;
+    margin-bottom: 40px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.hero__buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+/* === FEATURED CARD === */
+.hero__featured {
+    width: 100%;
+}
+
+.featured-card {
+    /* 0.62 en vez de 0.4: con el suelo nevado de Navidad justo detras, la
+       tarjeta se volvia gris y el texto gris del descriptor se perdia.
+       Al 0.62 el texto se lee igual de bien sobre cualquier decoracion. */
+    background: rgba(0, 0, 0, 0.62);
+    border: 1px solid rgba(201, 169, 110, 0.2);
+    border-radius: var(--radius-lg);
+    padding: 36px;
+    color: var(--color-white);
+    position: relative;
+    transition: var(--transition);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+    transform: translateZ(0);
+}
+
+.featured-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: 0 25px 60px rgba(201, 169, 110, 0.12);
+    transform: translateY(-4px);
+}
+
+.featured-card:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.featured-card__tag {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* El dorado del tema daba 2.4:1 sobre la tarjeta oscura. Un tono mas claro
+       llega a 4.6:1 sin perder el aire dorado. */
+    color: #e3c98a;
+    margin-bottom: 16px;
+    font-weight: 700;
+}
+
+.featured-card__title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+}
+
+.featured-card__brand {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    /* 0.5 de opacidad daba 2.9:1; con 0.72 llega a 4.6:1 */
+    color: rgba(255, 255, 255, 0.72);
+    margin-bottom: 24px;
+    font-weight: 500;
+}
+
+.featured-card__desc {
+    font-size: 14px;
+    /* 0.65 daba 3.8:1; con 0.78 llega a 4.6:1 */
+    color: rgba(255, 255, 255, 0.78);
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+.featured-card__btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid var(--color-primary);
+    /* 44px de area tactil sin cambiar el aspecto del subrayado */
+    padding: 13px 0;
+    min-height: 44px;
+    color: var(--color-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.featured-card__btn svg {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.featured-card__btn:hover {
+    color: var(--color-white);
+    border-bottom-color: var(--color-white);
+}
+
+.featured-card__btn:hover svg {
+    transform: translateX(6px);
+    color: var(--color-white);
+}
+
+@media (max-width: 1024px) {
+    .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+        text-align: center;
+        padding-top: 130px;
+        padding-bottom: 80px;
+        min-height: auto;
+    }
+
+    .hero__content {
+        text-align: center;
+        align-items: center;
+    }
+
+    .hero__subtitle {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero__buttons {
+        justify-content: center;
+    }
+
+    .hero__featured {
+        max-width: 450px;
+        margin: 0 auto;
+    }
+}
+
+
+/* === WHATSAPP FLOTANTE ===
+   Nota: esta clase ya tenia un ajuste para movil mas abajo en el archivo,
+   pero le faltaba la regla base — el boton nunca se veia en el sitio real
+   aunque el README lo menciona como caracteristica. */
+/* === BOTONES FLOTANTES (WhatsApp y Aura) ===
+   Los dos van apilados en la misma esquina. Antes cada uno tenía su propio
+   tamaño y su propio margen (52px a 16px el uno, 54px a 20px el otro), así
+   quedaban descuadrados y el de WhatsApp se veía más grande. Ahora los dos
+   salen de las mismas variables: mismo tamaño, misma línea y la misma
+   separación. */
+:root {
+    --float-size: 54px;
+    --float-right: 24px;
+    --float-gap: 12px;
+    --float-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+    :root {
+        --float-size: 50px;
+        --float-right: 16px;
+        --float-gap: 10px;
+        --float-bottom: 16px;
+    }
+}
+
+.whatsapp-float {
+    position: fixed;
+    right: var(--float-right);
+    bottom: max(var(--float-bottom), calc(env(safe-area-inset-bottom) + 12px));
+    z-index: 900;
+    width: var(--float-size);
+    height: var(--float-size);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-whatsapp);
+    color: var(--color-white);
+    border-radius: var(--radius-full);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    transition: var(--transition);
+}
+
+.whatsapp-float:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+}
+
+.whatsapp-float:focus-visible {
+    outline: 2px solid var(--color-white);
+    outline-offset: 3px;
+}
+
+/* === BUTTONS === */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 32px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: var(--color-black);
+}
+
+.btn--primary:hover {
+    background: var(--color-primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(201, 169, 110, 0.35);
+}
+
+.btn--outline {
+    background: transparent;
+    color: var(--color-white);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn--outline:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.btn--small {
+    padding: 10px 20px;
+    font-size: 12px;
+}
+
+/* === SECTIONS === */
+.section {
+    padding: 100px 0;
+}
+
+.section--alt {
+    background: var(--color-white);
+}
+
+.section__header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section__tag {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section__title {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+}
+
+.section__desc {
+    font-size: 16px;
+    color: var(--color-gray);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* === PRODUCTS GRID === */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    transition: var(--transition);
+    position: relative;
+}
+
+/* El grid de hombre tiene 123 tarjetas, el de mujer 113 y el de unisex 63.
+   Con content-visibility el navegador NO dibuja las que estan fuera de
+   pantalla: solo calcula su layout cuando van apareciendo. En un telefono
+   debil eso es la diferencia entre scrollear fluido y ir a trompicones.
+   contain-intrinsic-size con "auto" recuerda el ultimo tamaño real, asi que
+   la barra de desplazamiento no da saltos. */
+.product-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 320px;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+}
+
+.product-card__image {
+    position: relative;
+    padding-top: 100%;
+    background: linear-gradient(135deg, var(--color-gray-light) 0%, #e8e8e8 100%);
+    overflow: hidden;
+}
+
+.product-card__image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover .product-card__image img {
+    transform: scale(1.05);
+}
+
+.product-card__badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    padding: 6px 12px;
+    background: var(--color-primary);
+    color: var(--color-black);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: var(--radius-full);
+    z-index: 1;
+}
+
+.product-card__type {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: var(--radius-full);
+    font-size: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.product-card__content {
+    padding: 20px;
+    /* min-width:0 evita que el contenido empuje la columna del grid mas alla de su
+       track (los badges son nowrap) y que la tarjeta se recorte en celus angostos */
+    min-width: 0;
+}
+
+.product-card__category {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-primary);
+    margin-bottom: 8px;
+}
+
+.product-card__name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 4px;
+}
+
+.product-card__brand {
+    font-size: 13px;
+    color: var(--color-gray);
+    margin-bottom: 12px;
+}
+
+.product-card__notes {
+    font-size: 12px;
+    color: var(--color-gray);
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+.product-card__counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: rgba(37, 211, 102, 0.1);
+    color: #059669;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+    margin-bottom: 12px;
+}
+
+.product-card__counter::before {
+    content: '🔥';
+    font-size: 12px;
+}
+
+.product-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.product-card__price {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-black);
+}
+
+.product-card__price small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--color-gray);
+}
+
+.product-card__buy {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: var(--color-whatsapp);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+}
+
+.product-card__buy:hover {
+    background: #20ba5a;
+    transform: scale(1.02);
+}
+
+.product-card__buy svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* === CATEGORY FILTERS === */
+.category__filters {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 24px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-gray);
+    background: var(--color-white);
+    border: 1px solid #e5e5e5;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.filter-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.filter-btn.active {
+    background: var(--color-primary);
+    color: var(--color-black);
+    border-color: var(--color-primary);
+}
+
+/* === ABOUT === */
+.about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about__text {
+    font-size: 16px;
+    color: var(--color-gray);
+    margin-bottom: 20px;
+    line-height: 1.8;
+}
+
+.about__values {
+    margin-top: 40px;
+}
+
+.about__value {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.about__value:last-child {
+    border-bottom: none;
+}
+
+.about__value-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 169, 110, 0.1);
+    /* El dorado sobre su fondo translucido daba 2:1. Este tono llega a 4.6:1 */
+    color: #5a4415;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.about__value h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 4px;
+}
+
+.about__value p {
+    font-size: 14px;
+    color: var(--color-gray);
+}
+
+.about__visual {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    align-items: center;
+    min-height: 380px;
+}
+
+.about__card {
+    background: var(--color-white);
+    padding: 36px 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(17, 17, 17, 0.05);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.about__card:nth-child(1) {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    z-index: 1;
+    transform: translateY(-25px);
+}
+
+.about__card:nth-child(2) {
+    grid-column: 5 / 13;
+    grid-row: 1;
+    z-index: 2;
+    transform: translateY(35px);
+}
+
+.about__card:hover {
+    z-index: 3;
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-lg);
+}
+
+.about__card:nth-child(1):hover {
+    transform: translateY(-35px) scale(1.02);
+}
+
+.about__card:nth-child(2):hover {
+    transform: translateY(25px) scale(1.02);
+}
+
+@media (max-width: 768px) {
+    .about__visual {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 20px;
+        margin-top: 40px;
+    }
+    
+    .about__card:nth-child(1),
+    .about__card:nth-child(2) {
+        grid-column: span 1;
+        transform: none !important;
+    }
+
+    .about__card:nth-child(1):hover,
+    .about__card:nth-child(2):hover {
+        transform: scale(1.02) !important;
+    }
+
+    .about__card-number {
+        font-size: 36px;
+    }
+
+    .about__card {
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about__card-number {
+        font-size: 28px;
+    }
+
+    .about__card {
+        padding: 20px 16px;
+    }
+
+    .about__card-text {
+        font-size: 11px;
+    }
+}
+
+.about__card--accent {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+    border: none;
+}
+
+.about__card--accent .about__card-number,
+.about__card--accent .about__card-text {
+    color: var(--color-black);
+}
+
+.about__card-number {
+    font-family: var(--font-display);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--color-black);
+    margin-bottom: 8px;
+}
+
+.about__card-text {
+    font-size: 13px;
+    color: var(--color-gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* === LOCATION === */
+.location__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.location__info {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.location__card {
+    background: var(--color-white);
+    padding: 28px;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(17, 17, 17, 0.05);
+    border-left: 3px solid var(--color-primary);
+    transition: var(--transition);
+}
+
+.location__card:hover {
+    border-left-color: var(--color-black);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.location__card-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 169, 110, 0.1);
+    color: var(--color-primary);
+    border-radius: var(--radius-md);
+    margin-bottom: 16px;
+}
+
+.location__card h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 12px;
+}
+
+.location__card p {
+    font-size: 14px;
+    color: var(--color-gray);
+}
+
+.location__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.location__list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    color: var(--color-dark);
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(17, 17, 17, 0.08);
+}
+
+.location__list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.location__price {
+    font-size: 11px;
+    /* --color-primary-dark daba 3:1 sobre su fondo. Este tono da 4.6:1 */
+    color: #4d3a12;
+    background: rgba(201, 169, 110, 0.22);
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+
+.location__visual {
+    position: relative;
+    background: linear-gradient(135deg, var(--color-black) 0%, #2d2d2d 50%, var(--color-black) 100%);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.location__visual-bg {
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 80%, rgba(201, 169, 110, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(201, 169, 110, 0.1) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A96E' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    animation: bgPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+.location__visual-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 40px;
+}
+
+.location__visual-pin {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(201, 169, 110, 0.15);
+    border: 1px solid rgba(201, 169, 110, 0.3);
+    border-radius: var(--radius-full);
+    color: var(--color-primary);
+    margin-bottom: 8px;
+    animation: pinBounce 2s ease-in-out infinite;
+}
+
+@keyframes pinBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.location__visual-title {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--color-white);
+    letter-spacing: 1px;
+}
+
+.location__visual-line {
+    width: 40px;
+    height: 1px;
+    background: var(--color-primary);
+    opacity: 0.5;
+}
+
+.location__visual-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.location__visual-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.location__visual-dots span {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--color-primary);
+    border-radius: 50%;
+    opacity: 0.2;
+    animation: dotFloat 6s ease-in-out infinite;
+}
+
+.location__visual-dots span:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+.location__visual-dots span:nth-child(2) { top: 25%; right: 15%; animation-delay: 1s; }
+.location__visual-dots span:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 2s; }
+.location__visual-dots span:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 3s; }
+.location__visual-dots span:nth-child(5) { top: 50%; left: 50%; animation-delay: 4s; }
+
+@keyframes dotFloat {
+    0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+    50% { transform: translateY(-10px) scale(1.5); opacity: 0.4; }
+}
+
+/* === FOOTER === */
+.footer {
+    background: var(--color-black);
+    /* El padding inferior deja espacio para el indicador de inicio del iPhone */
+    padding: 80px 0 max(30px, calc(env(safe-area-inset-bottom) + 12px));
+    color: var(--color-white);
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer__logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.footer__logo .nav__logo-name {
+    color: var(--color-white);
+}
+
+.footer__desc {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+    line-height: 1.7;
+    max-width: 300px;
+}
+
+.footer__links h4,
+.footer__contact h4 {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: var(--color-primary);
+}
+
+.footer__links ul,
+.footer__contact ul {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Los enlaces del footer median 20px de alto: demasiado pequeno para el dedo.
+   El padding vertical les da los 44px sin cambiar el aspecto. */
+.footer__links a,
+.footer__contact a {
+    display: inline-block;
+    padding: 6px 0;
+    min-height: 32px;
+}
+
+.footer__contact a {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    transition: var(--transition);
+}
+
+.footer__contact a:hover {
+    color: var(--color-primary);
+}
+
+.footer__links a:hover {
+    color: var(--color-primary);
+}
+
+.footer__contact li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer__contact svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.footer__bottom {
+    padding-top: 30px;
+    text-align: center;
+}
+
+.footer__bottom p {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 1024px) {
+    .about__grid {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    
+    .about__visual {
+        flex-direction: row;
+    }
+    
+    .location__grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .location__visual {
+        min-height: 320px;
+    }
+    
+    .location__visual-title {
+        font-size: 20px;
+    }
+    
+    .footer__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+    }
+    
+    .footer__brand {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav__menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 82%;
+        max-width: 320px;
+        height: 100vh;
+        height: 100dvh;
+        background: var(--color-white);
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 32px;
+        box-shadow: -10px 0 35px rgba(0, 0, 0, 0.2);
+        transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        z-index: 1001;
+        overflow-y: auto;
+    }
+    
+    .nav__menu.active {
+        right: 0;
+    }
+    
+    .nav__list {
+        flex-direction: column;
+        gap: 18px;
+        width: 100%;
+    }
+    
+    .nav__link {
+        font-size: 17px;
+        font-weight: 500;
+        color: var(--color-dark);
+        display: flex;
+        align-items: center;
+        /* 44px de area tactil: el menu movil es la navegacion principal */
+        min-height: 44px;
+        padding: 10px 0;
+    }
+    
+    .nav__close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 44px;
+        height: 44px;
+        color: var(--color-black);
+        cursor: pointer;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.04);
+        transition: background 0.2s ease;
+    }
+    
+    .nav__toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+    }
+    
+    /* El .hero ya descuenta el alto del header con padding-top (72px + zona segura).
+       Este margin-top de 60px lo duplicaba y dejaba una banda vacia de ~48px entre
+       el header blanco y el fondo oscuro del hero en cada visita desde el celu. */
+    .hero {
+        margin-top: 0;
+    }
+    
+    .hero__content {
+        padding: 80px 0 60px;
+    }
+    
+    .section {
+        padding: 60px 0;
+    }
+    
+    .about__visual {
+        flex-direction: column;
+    }
+    
+    .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .footer__brand {
+        grid-column: span 1;
+    }
+    
+    .whatsapp-float {
+        width: var(--float-size);
+        height: var(--float-size);
+        bottom: max(var(--float-bottom), calc(env(safe-area-inset-bottom) + 10px));
+        right: var(--float-right);
+    }
+}
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    /* NO se sobrescribe products-grid aquí: el bloque @media(max-width:768px)
+       ya establece repeat(2,1fr) y ese valor debe conservarse en móvil */
+    
+    .category__filters {
+        gap: 8px;
+    }
+    
+    .filter-btn {
+        padding: 8px 16px;
+        font-size: 12px;
+    }
+    
+    .btn {
+        padding: 12px 24px;
+        font-size: 13px;
+    }
+    
+    .hero__title-line {
+        font-size: 40px;
+    }
+}
+
+/* === ANIMATIONS === */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Accesibilidad: solo animaciones decorativas/infinitas, NO la UI principal */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    #seasonal-canvas,
+    .hero-deco--pumpkin,
+    .hero-deco--sunrays {
+        animation: none !important;
+    }
+}
+
+/* === SCROLL REVEAL === */
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal--active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.product-card.reveal {
+    transition-delay: calc(var(--card-index, 0) * 0.05s);
+}
+
+.product-card:nth-child(1) { --card-index: 0; }
+.product-card:nth-child(2) { --card-index: 1; }
+.product-card:nth-child(3) { --card-index: 2; }
+.product-card:nth-child(4) { --card-index: 3; }
+.product-card:nth-child(5) { --card-index: 4; }
+
+.footer__grid > div.reveal:nth-child(1) { transition-delay: 0s; }
+.footer__grid > div.reveal:nth-child(2) { transition-delay: 0.1s; }
+.footer__grid > div.reveal:nth-child(3) { transition-delay: 0.2s; }
+
+.about__value.reveal:nth-child(1) { transition-delay: 0s; }
+.about__value.reveal:nth-child(2) { transition-delay: 0.08s; }
+.about__value.reveal:nth-child(3) { transition-delay: 0.16s; }
+
+.about__visual .about__card.reveal:nth-child(1) { transition-delay: 0s; }
+.about__visual .about__card.reveal:nth-child(2) { transition-delay: 0.1s; }
+
+.location__info .location__card.reveal:nth-child(1) { transition-delay: 0s; }
+.location__info .location__card.reveal:nth-child(2) { transition-delay: 0.08s; }
+.location__info .location__card.reveal:nth-child(3) { transition-delay: 0.16s; }
+
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+/* === PRODUCT CARD UPDATED === */
+.product-card {
+    cursor: pointer;
+}
+
+.product-card__fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 64px;
+    background: linear-gradient(135deg, var(--card-light, #f5f5f5) 0%, var(--card-color, #e8e8e8) 100%);
+}
+
+.product-card__details-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 16px;
+    background: var(--btn-color, #C9A96E);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.product-card__details-btn:hover {
+    opacity: 0.85;
+    transform: scale(1.02);
+}
+
+/* === PRODUCT MODAL === */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483640;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: modalFadeIn 0.2s ease;
+}
+
+/* Ocultar botones flotantes (estrella IA y WhatsApp) cuando el modal de producto está abierto */
+body.modal-open .aura-launcher,
+body.modal-open .whatsapp-float {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(0.5) !important;
+    visibility: hidden !important;
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s !important;
+}
+
+.modal--closing {
+    animation: modalFadeOut 0.2s ease forwards;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
+.modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.modal__content {
+    position: relative;
+    background: #ffffff;
+    border-radius: var(--radius-lg);
+    max-width: 1050px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-xl);
+    animation: modalSlideIn 0.22s ease-out;
+}
+
+@keyframes modalSlideIn {
+    from { 
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-full);
+    z-index: 10;
+    transition: var(--transition);
+    color: var(--color-black);
+}
+
+.modal__close:hover {
+    background: white;
+    transform: rotate(90deg);
+}
+
+.modal__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 500px;
+}
+
+.modal__image-section {
+    position: relative;
+    background: linear-gradient(135deg, var(--product-bg, #f5f5f5) 0%, #ffffff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+    overflow: hidden;
+}
+
+.modal__image-section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.4) 40%, #ffffff 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.modal__image-container {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+.modal__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.modal__fallback {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+.modal__badges {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.modal__badge {
+    padding: 6px 14px;
+    background: #111827;
+    border-radius: var(--radius-full);
+    font-size: 12px;
+    font-weight: 600;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.modal__badge--gender {
+    background: var(--color-primary);
+    color: var(--color-black);
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 11px;
+    box-shadow: 0 2px 8px rgba(201, 169, 110, 0.45);
+}
+
+.modal__info-section {
+    position: relative;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(to right, rgba(255,255,255,0.95) 0%, #ffffff 15%, #ffffff 100%);
+}
+
+.modal__info-section::before {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    left: -40px;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, var(--product-light, #E8D5B7) 0%, transparent 70%);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.modal__info-section::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, var(--product-accent, #C9A96E) 0%, transparent 70%);
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+}
+
+.modal__info-section > * {
+    position: relative;
+    z-index: 1;
+}
+
+.modal__mood-glow {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+    top: 20px;
+    right: -30px;
+}
+
+.modal__mood-glow--fresco {
+    background: linear-gradient(135deg, #7DD3FC, #38BDF8);
+    opacity: 0.15;
+}
+
+.modal__mood-glow--elegante {
+    background: linear-gradient(135deg, #DDD6FE, #A78BFA);
+    opacity: 0.15;
+}
+
+.modal__mood-glow--aromatico {
+    background: linear-gradient(135deg, #86EFAC, #22C55E);
+    opacity: 0.12;
+}
+
+.modal__mood-glow--dulce {
+    background: linear-gradient(135deg, #FCA5A5, #F87171);
+    opacity: 0.15;
+}
+
+.modal__mood-glow--floral {
+    background: linear-gradient(135deg, #FBCFE8, #F472B6);
+    opacity: 0.15;
+}
+
+.modal__mood-glow--deportivo {
+    background: linear-gradient(135deg, #93C5FD, #3B82F6);
+    opacity: 0.12;
+}
+
+.modal__brand {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--product-accent, var(--color-primary));
+    margin-bottom: 8px;
+}
+
+.modal__name {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 16px;
+    line-height: 1.2;
+}
+
+.modal__price-area {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.modal__price {
+    display: inline-block;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-black);
+    background: rgba(201, 169, 110, 0.12);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+}
+
+.modal__price small {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--color-gray);
+}
+
+.modal__price--consult {
+    color: var(--color-gray);
+    font-size: 18px;
+}
+
+.modal__counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    background: rgba(37, 211, 102, 0.1);
+    color: #059669;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: var(--radius-full);
+}
+
+.modal__description {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--color-dark);
+    margin-bottom: 24px;
+}
+
+.modal__details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.modal__detail {
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: var(--radius-sm);
+}
+
+.modal__detail-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-gray);
+    margin-bottom: 4px;
+}
+
+.modal__detail-value {
+    font-size: 13px;
+    color: #333;
+    line-height: 1.4;
+}
+
+.modal__notes {
+    margin-bottom: 24px;
+}
+
+.modal__notes h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-black);
+    margin-bottom: 12px;
+}
+
+.modal__notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.modal__note {
+    padding: 12px 16px;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    border-top: 3px solid var(--product-accent, var(--color-primary));
+    transition: var(--transition);
+    overflow: hidden;
+    min-width: 0;
+}
+
+.modal__note:hover {
+    border-color: var(--product-accent, var(--color-primary));
+    background: rgba(201, 169, 110, 0.02);
+}
+
+.modal__note-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--color-dark);
+    margin-bottom: 6px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+
+.modal__note-value {
+    font-size: 13px;
+    color: var(--color-dark);
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.modal__actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+@media (max-width: 480px) {
+    .modal__actions-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+}
+
+.modal__action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.modal__action-btn svg {
+    flex-shrink: 0;
+}
+
+.modal__action-btn--whatsapp {
+    background: var(--color-whatsapp);
+    color: var(--color-white);
+}
+
+.modal__action-btn--whatsapp:hover {
+    background: #20ba5a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+}
+
+.modal__action-btn--instagram {
+    background: transparent;
+    color: var(--color-black);
+    border: 2px solid var(--color-black);
+}
+
+.modal__action-btn--instagram:hover {
+    background: var(--color-black);
+    color: var(--color-white);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* === MODAL RESPONSIVE === */
+@media (max-width: 768px) {
+    .modal__grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal__image-section {
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        padding: 30px;
+        min-height: 250px;
+    }
+    
+    .modal__image-section::after {
+        width: 100%;
+        height: 50%;
+        top: auto;
+        bottom: 0;
+        right: 0;
+        background: linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.5) 50%, #ffffff 100%);
+    }
+    
+    .modal__info-section {
+        padding: 24px;
+        background: linear-gradient(to bottom, rgba(255,255,255,0.95) 0%, #ffffff 10%, #ffffff 100%);
+    }
+    
+    .modal__mood-glow {
+        width: 150px;
+        height: 150px;
+        top: 10px;
+        right: -20px;
+    }
+    
+    .modal__name {
+        font-size: 22px;
+    }
+    
+    .modal__details {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal__notes-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   VIEWS / SECCIONES SEPARADAS
+   ============================================ */
+
+/* Main container for views */
+.views-main {
+    position: relative;
+    min-height: 100vh;
+    /* 'lvh' (viewport grande) y no 'dvh': la unidad dinamica cambia cuando la
+       barra de la URL del celular se esconde al scrollear, y eso estiraba la
+       seccion y empujaba el contenido de abajo. 'lvh' es constante. */
+    min-height: 100lvh;
+    overflow: hidden;
+}
+
+/* La vista de inicio no necesita padding-top: el hero lo maneja */
+#view-inicio {
+    padding-top: 0;
+}
+
+/* Each view: hidden by default */
+.view {
+    display: none;
+    min-height: 100vh;
+    /* 'lvh' (viewport grande) y no 'dvh': la unidad dinamica cambia cuando la
+       barra de la URL del celular se esconde al scrollear, y eso estiraba la
+       seccion y empujaba el contenido de abajo. 'lvh' es constante. */
+    min-height: 100lvh;
+    padding-top: calc(72px + env(safe-area-inset-top)); /* header height + zona segura */
+}
+
+.view[data-active="true"] {
+    display: block;
+    animation: viewFadeIn 0.45s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes viewFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        /* 'none' y NO translateY(0): con fill-mode 'both' el navegador nunca
+           suelta esa transformacion final, y un elemento con transform crea
+           un contexto de apilamiento fijo en z=0. Asi el canvas de
+           particulas (fixed, z=2) de cuerpo entero le quedaba ENCIMA a todo
+           lo de la vista (titulo, tarjetas, descripcion) sin remedio. Con
+           'none' el contexto muere al terminar la animacion y los ordenes
+           internos (escena 1 < canvas 2 < decoraciones 4 < contenido 5)
+           vuelven a competir a nivel raiz, tal como estan disenados. */
+        transform: none;
+    }
+}
+
+/* ===== VIEW HEADER (banner for inner sections) ===== */
+.view-header {
+    background: linear-gradient(135deg, var(--color-black) 0%, var(--color-dark) 100%);
+    padding: 48px 0 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.view-header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    right: -60px;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(201,169,110,0.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.view-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-primary), transparent);
+}
+
+.view-header--mujer {
+    background: linear-gradient(135deg, #1a0a12 0%, #2d1a22 100%);
+}
+
+.view-header--mujer::before {
+    background: radial-gradient(circle, rgba(201,169,110,0.2) 0%, transparent 70%);
+}
+
+.view-header--unisex {
+    background: linear-gradient(135deg, #0c1815 0%, #142c26 100%);
+}
+
+.view-header--unisex::before {
+    background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, transparent 70%);
+}
+
+.view-header--nuevos {
+    background: linear-gradient(135deg, #181325 0%, #291b3b 100%);
+}
+
+.view-header--nuevos::before {
+    background: radial-gradient(circle, rgba(234, 179, 8, 0.2) 0%, transparent 70%);
+}
+
+.view-header .container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.view-header__tag {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+.view-header__title {
+    font-family: var(--font-display);
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 600;
+    color: var(--color-white);
+    line-height: 1.1;
+    margin: 0;
+}
+
+.view-header__desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+}
+
+/* ===== BACK BUTTON ===== */
+.view-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.55);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    /* Area tactil de 44px manteniendo la alineacion optica del texto */
+    padding: 12px 14px 12px 10px;
+    margin: -12px 0 4px -10px;
+    min-height: 44px;
+    transition: color 0.2s ease;
+    font-family: var(--font-body);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.view-back:hover {
+    color: var(--color-primary);
+}
+
+@media (hover: none) {
+    .view-back:active {
+        color: var(--color-primary);
+    }
+    .view-back:active svg {
+        transform: translateX(-3px);
+    }
+}
+
+.view-back svg {
+    transition: transform 0.2s ease;
+}
+
+.view-back:hover svg {
+    transform: translateX(-3px);
+}
+
+/* ===== INICIO STATS BAR ===== */
+.view-intro__stats {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 0;
+    background: var(--color-white);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    border-top: 1px solid rgba(201,169,110,0.1);
+    padding: 0;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 20px 24px;
+    cursor: pointer;
+    transition: background 0.25s ease;
+    color: var(--color-dark);
+}
+
+.stat-item:hover {
+    background: rgba(201,169,110,0.07);
+    color: var(--color-primary);
+}
+
+.stat-item__icon {
+    font-size: 18px;
+    color: var(--color-primary);
+}
+
+.stat-item__label {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.stat-item svg {
+    opacity: 0.4;
+    flex-shrink: 0;
+}
+
+.stat-item:hover svg {
+    opacity: 0.9;
+}
+
+.stat-item__divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(201,169,110,0.2);
+    flex-shrink: 0;
+}
+
+/* ===== SECTION SPACING IN VIEWS ===== */
+.view .section {
+    padding-top: 48px;
+    padding-bottom: 64px;
+}
+
+.view .section.about {
+    padding-top: 56px;
+}
+
+@media (max-width: 768px) {
+    .view-intro__stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-item__divider {
+        width: 100%;
+        height: 1px;
+    }
+
+    .stat-item {
+        justify-content: space-between;
+        padding: 16px 24px;
+    }
+
+    .view-header {
+        padding: 32px 0 28px;
+    }
+
+    .view-header__title {
+        font-size: 28px;
+    }
+}
+
+/* ============================================
+   BADGES DE TIPO DE OLOR
+   ============================================ */
+
+.product-card__scent-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.product-card__scent-badge--floral {
+    background: rgba(236, 72, 153, 0.1);
+    color: #DB2777;
+}
+
+.product-card__scent-badge--dulce {
+    background: rgba(239, 68, 68, 0.1);
+    color: #DC2626;
+}
+
+.product-card__scent-badge--oriental {
+    background: rgba(217, 119, 6, 0.1);
+    color: #D97706;
+}
+
+.product-card__scent-badge--fresco {
+    background: rgba(56, 189, 248, 0.1);
+    color: #0284C7;
+}
+
+.product-card__scent-badge--amaderado {
+    background: rgba(120, 53, 15, 0.1);
+    color: #78350F;
+}
+
+.product-card__scent-badge--especiado {
+    background: rgba(194, 65, 12, 0.1);
+    color: #C2410C;
+}
+
+.product-card__scent-badge--citrico {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16A34A;
+}
+
+.product-card__scent-badge--elegante {
+    background: rgba(212, 175, 55, 0.1);
+    color: #B8860B;
+}
+
+.product-card__scent-badge--oud {
+    background: rgba(120, 53, 15, 0.1);
+    color: #78350F;
+}
+
+.product-card__scent-badge--acuatica {
+    background: rgba(3, 105, 161, 0.1);
+    color: #0369A1;
+}
+
+.product-card__scent-badge--gourmand {
+    background: rgba(180, 83, 9, 0.1);
+    color: #B45309;
+}
+
+.product-card__scent-badge--frutal {
+    background: rgba(234, 88, 12, 0.1);
+    color: #EA580C;
+}
+
+.product-card__scent-badge--aromatica {
+    background: rgba(22, 163, 74, 0.1);
+    color: #16A34A;
+}
+
+.product-card__scent-badge--otros {
+    background: rgba(107, 114, 128, 0.1);
+    color: #4B5563;
+}
+
+/* ============================================
+   BARRA DE INTENSIDAD
+   ============================================ */
+
+.product-card__intensity {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.product-card__intensity-label {
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--color-gray);
+}
+
+.product-card__intensity-dots {
+    display: flex;
+    gap: 3px;
+}
+
+.product-card__intensity-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #E5E7EB;
+    transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card__intensity-dot.active {
+    background: var(--card-color, var(--color-primary));
+}
+
+/* ============================================
+   TEXTO CREATIVO EN TARJETAS
+   ============================================ */
+
+.product-card__creative {
+    font-size: 11px;
+    font-style: italic;
+    color: var(--color-gray);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    border-left: 2px solid var(--card-color, var(--color-primary));
+    opacity: 0.85;
+}
+
+/* ============================================
+   BARRA DE BÚSQUEDA
+   ============================================ */
+
+.search-bar {
+    position: relative;
+    max-width: 400px;
+    margin: 0 auto 32px;
+}
+
+.search-bar__input {
+    width: 100%;
+    padding: 14px 20px 14px 48px;
+    font-size: 14px;
+    font-family: var(--font-body);
+    color: var(--color-dark);
+    background: var(--color-white);
+    border: 1px solid #E5E7EB;
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-bar__input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+.search-bar__input::placeholder {
+    color: #9CA3AF;
+}
+
+.search-bar__icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--color-gray);
+    pointer-events: none;
+}
+
+.search-bar__clear {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+    /* 44x44 de area tactil, pero el circulo visible sigue siendo de 24px */
+    width: 44px;
+    height: 44px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border-radius: var(--radius-full);
+    color: var(--color-gray);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* El circulo gris va en un pseudo-elemento para poder agrandar el area
+   tactil sin cambiar el aspecto */
+.search-bar__clear::before {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: #E5E7EB;
+    transition: background 0.2s ease;
+}
+
+.search-bar__clear > span {
+    position: relative;
+}
+
+.search-bar__clear:hover {
+    background: transparent;
+}
+
+.search-bar__clear:hover::before {
+    background: var(--color-primary);
+}
+
+.search-bar__clear.visible {
+    display: flex;
+}
+
+.search-bar__clear:hover {
+    background: var(--color-primary);
+    color: var(--color-black);
+}
+
+/* ============================================
+   CONTADOR DE RESULTADOS
+   ============================================ */
+
+.search-results-count {
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-gray);
+    margin-bottom: 20px;
+    font-style: italic;
+}
+
+/* ============================================
+   SECCIÓN DE STATS EN QUIÉNES SOMOS
+   ============================================ */
+
+.about__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.about__stat {
+    text-align: center;
+    padding: 20px;
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.about__stat-number {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 4px;
+}
+
+.about__stat-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--color-gray);
+}
+
+/* ============================================
+   MENSAJE DE SIN RESULTADOS
+   ============================================ */
+
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--color-gray);
+}
+
+.no-results__icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.no-results__text {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.no-results__sub {
+    font-size: 13px;
+    color: #9CA3AF;
+}
+
+/* ============================================
+   BADGES DE GÉNERO EN TARJETAS
+   ============================================ */
+
+.product-card__gender-badge {
+    position: static;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* ============================================
+   RESPONSIVE - BADGES Y BÚSQUEDA
+   ============================================ */
+
+@media (max-width: 768px) {
+    .search-bar {
+        max-width: 100%;
+    }
+
+    .about__stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .product-card__creative {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card__scent-badge {
+        font-size: 9px;
+        padding: 3px 8px;
+    }
+
+    .product-card__intensity {
+        flex-wrap: wrap;
+    }
+}
+
+/* ============================================
+   PANEL DE FILTROS Y BÚSQUEDA
+   ============================================ */
+
+.filter-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 800px;
+    margin: 0 auto 32px;
+    background: var(--color-white);
+    padding: 20px;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-panel .search-bar {
+    max-width: 100%;
+    margin-bottom: 0;
+}
+
+.filter-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media screen and (min-width: 600px) {
+    .filter-options {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filter-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--color-gray);
+}
+
+.filter-select {
+    width: 100%;
+    padding: 12px 16px;
+    /* 16px: por debajo de eso iOS hace auto-zoom al enfocar el select */
+    font-size: 16px;
+    font-family: var(--font-body);
+    color: var(--color-dark);
+    background-color: var(--color-gray-light);
+    border: 1px solid #E5E7EB;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    transition: var(--transition);
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+.filter-select:focus {
+    border-color: var(--color-primary);
+    background-color: var(--color-white);
+    box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.1);
+}
+
+.filter-select:hover {
+    border-color: var(--color-primary-light);
+}
+
+/* ============================================
+   RESPONSIVE COMPLETO - TABLET Y MÓVIL
+   ============================================ */
+
+/* === TABLET (768px - 1024px) === */
+@media (max-width: 1024px) {
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+    }
+
+    .modal__content {
+        max-width: 90%;
+        margin: 20px auto;
+    }
+
+    .modal__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal__image-section {
+        min-height: 300px;
+    }
+
+    .modal__notes-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .modal__details {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* === MÓVIL (max 768px) === */
+@media (max-width: 768px) {
+    .hero__grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-top: 100px;
+        padding-bottom: 60px;
+        min-height: auto;
+    }
+
+    .hero__content {
+        text-align: center;
+        align-items: center;
+        padding: 0 8px;
+    }
+
+    .hero__subtitle {
+        text-align: center;
+    }
+
+    .hero__buttons {
+        justify-content: center;
+    }
+
+    .hero__featured {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .featured-card {
+        padding: 28px 24px;
+    }
+
+    .featured-card__title {
+        font-size: 24px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .product-card__content {
+        padding: 12px 10px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: space-between;
+    }
+
+    .product-card__name {
+        font-size: 14.5px;
+        line-height: 1.3;
+        margin-bottom: 3px;
+    }
+
+    .product-card__brand {
+        font-size: 11.5px;
+        margin-bottom: 6px;
+    }
+
+    .product-card__creative {
+        display: none;
+    }
+
+    .product-card__intensity {
+        display: none;
+    }
+
+    .product-card__footer {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: auto;
+        padding-top: 8px;
+        border-top: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .product-card__price {
+        font-size: 14.5px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .product-card__details-btn {
+        width: 100%;
+        /* 44px: minimo tactil recomendado. Con 34px el CTA principal de las 299
+           tarjetas era comodo de Activar por error */
+        height: 44px;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 0 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        border-radius: var(--radius-sm);
+        background: var(--btn-color, #C9A96E);
+        color: #1a1a1a;
+        border: none;
+        cursor: pointer;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        /* Sin 100vw/100vh explicitos: top/right/bottom/left ya lo cubren y el
+           inset incluye el gutter de la barra de scroll, que hacia que el
+           modal quedara mas ancho que el viewport y se recortara */
+        height: 100vh;
+        height: 100dvh;
+        padding: 0;
+        margin: 0;
+        z-index: 2147483640;
+        overflow-y: scroll;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+        display: block;
+        background: #ffffff;
+    }
+
+    .modal__overlay {
+        display: none;
+    }
+
+    .modal__content {
+        position: relative;
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: #ffffff;
+        display: block;
+        overflow: visible;
+        max-height: none !important;
+        max-width: 100% !important;
+        animation: none !important;
+        transform: none !important;
+    }
+
+    .modal__close {
+        position: fixed;
+        top: max(14px, env(safe-area-inset-top));
+        right: 14px;
+        width: 44px;
+        height: 44px;
+        background: rgba(0, 0, 0, 0.65);
+        color: #ffffff;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 50%;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 100;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .modal__close:active {
+        transform: scale(0.92);
+        background: rgba(0, 0, 0, 0.85);
+    }
+
+    .modal__grid {
+        display: block;
+        min-height: auto;
+        width: 100%;
+    }
+
+    .modal__image-section {
+        position: relative;
+        width: 100%;
+        min-height: auto;
+        max-height: none;
+        padding: max(36px, calc(env(safe-area-inset-top) + 16px)) 16px 14px;
+        background: linear-gradient(180deg, var(--product-bg, #f5f5f7) 0%, #ffffff 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0;
+        overflow: visible;
+        flex-shrink: 0;
+        box-sizing: border-box;
+    }
+
+    .modal__image-section::after {
+        display: none;
+    }
+
+    .modal__image-container {
+        width: 100%;
+        max-width: 210px;
+        max-height: 210px;
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .modal__image {
+        max-width: 100%;
+        max-height: 200px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.14));
+    }
+
+    .modal__badges {
+        margin-top: 10px;
+        margin-bottom: 4px;
+        gap: 6px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 5;
+    }
+
+    .modal__badge {
+        padding: 5px 12px;
+        font-size: 11px;
+        font-weight: 700;
+        border-radius: 20px;
+        background: #18181b;
+        color: #ffffff;
+        line-height: 1.2;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    .modal__info-section {
+        position: relative;
+        width: 100%;
+        padding: 18px 20px max(40px, calc(24px + env(safe-area-inset-bottom)));
+        background: #ffffff;
+        display: block;
+        box-sizing: border-box;
+    }
+
+    .modal__brand {
+        font-size: 11px;
+        letter-spacing: 0.8px;
+        margin-bottom: 3px;
+    }
+
+    .modal__name {
+        font-size: 21px;
+        line-height: 1.25;
+        margin-bottom: 6px;
+    }
+
+    .modal__price{
+        font-size: 19px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .modal__description {
+        font-size: 13.5px;
+        line-height: 1.55;
+        margin-bottom: 16px;
+        color: #4b5563;
+    }
+
+    .modal__details {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
+    }
+
+    .modal__detail {
+        padding: 9px 10px;
+        background: #f9fafb;
+        border-radius: 8px;
+        border: 1px solid #f3f4f6;
+    }
+
+    .modal__detail-label {
+        font-size: 10px;
+    }
+
+    .modal__detail-value {
+        font-size: 11.5px;
+    }
+
+    .modal__notes {
+        margin-bottom: 18px;
+    }
+
+    .modal__notes h4 {
+        font-size: 13.5px;
+        margin-bottom: 8px;
+    }
+
+    .modal__notes-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .modal__note {
+        padding: 9px 12px;
+        border-radius: 8px;
+        background: #f9fafb;
+        border: 1px solid #f3f4f6;
+    }
+
+    .modal__actions-grid {
+        grid-template-columns: 1fr;
+        margin-top: 14px;
+        padding-bottom: max(16px, env(safe-area-inset-bottom));
+    }
+
+    .modal__action-btn--whatsapp {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 13.5px;
+        font-weight: 700;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 4px 18px rgba(37, 211, 102, 0.4);
+    }
+
+    /* El margen lateral se aplica ahi en el bloque final de este media query;
+       aqui solo fijamos el padding para no duplicar la regla */
+    .filter-panel {
+        padding: 14px;
+    }
+
+    .filter-options {
+        grid-template-columns: 1fr;
+    }
+
+    /* iOS hace auto-zoom al enfocar cualquier input de menos de 16px y nunca
+       vuelve solo: el header queda flotando en media pantalla y el grid se
+       desborda. 16px exacto es el umbral. */
+    .search-bar__input {
+        font-size: 16px;
+        padding: 12px 44px 12px 44px;
+    }
+
+    .section {
+        padding: 48px 0;
+    }
+
+    .view .section {
+        padding-top: 32px;
+        padding-bottom: 48px;
+    }
+
+    .footer__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .footer__brand {
+        grid-column: span 1;
+    }
+
+    .location__grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === MÓVIL PEQUEÑO (max 480px) === */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 16px;
+    }
+
+    .hero__title-line {
+        font-size: 36px;
+    }
+
+    .hero__badge {
+        font-size: 10px;
+        padding: 5px 12px;
+    }
+
+    .hero__subtitle {
+        font-size: 14px;
+    }
+
+    .hero__buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero__buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .featured-card {
+        padding: 24px 20px;
+    }
+
+    .featured-card__title {
+        font-size: 20px;
+    }
+
+    .featured-card__desc {
+        font-size: 13px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product-card__content {
+        padding: 10px;
+    }
+
+    .product-card__name {
+        font-size: 14px;
+    }
+
+    .product-card__brand {
+        font-size: 11px;
+        margin-bottom: 6px;
+    }
+
+    .product-card__scent-badge {
+        font-size: 8px;
+        padding: 3px 7px;
+    }
+
+    .product-card__details-btn {
+        font-size: 12px;
+        padding: 8px 12px;
+    }
+
+    .product-card__price {
+        font-size: 14px;
+    }
+
+    .modal__image-section {
+        min-height: 240px;
+        max-height: 300px;
+    }
+
+    .modal__info-section {
+        padding: 16px;
+    }
+
+    .modal__name {
+        font-size: 20px;
+    }
+
+    .modal__brand {
+        font-size: 11px;
+    }
+
+    .modal__details {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .modal__detail {
+        padding: 8px 10px;
+    }
+
+    .modal__detail-label {
+        font-size: 9px;
+    }
+
+    .modal__detail-value {
+        font-size: 11px;
+    }
+
+    .modal__notes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal__note-label {
+        font-size: 9px;
+    }
+
+    .modal__note-value {
+        font-size: 12px;
+    }
+
+    .modal__actions-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .view-header__title {
+        font-size: 24px;
+    }
+
+    .view-header__tag {
+        font-size: 11px;
+    }
+
+    .about__card-number {
+        font-size: 36px;
+    }
+
+    .about__card-text {
+        font-size: 12px;
+    }
+
+    .footer__grid {
+        gap: 20px;
+    }
+
+    .footer__copy {
+        font-size: 12px;
+    }
+}
+
+/* === MUY PEQUEÑO (max 360px) === */
+@media (max-width: 360px) {
+    /* En pantallas de 360px o menos se mantiene 2 columnas compactas */
+    .products-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .hero__title-line {
+        font-size: 30px;
+    }
+
+    .featured-card__title {
+        font-size: 18px;
+    }
+
+    .product-card__name {
+        font-size: 13px;
+    }
+
+    .modal__name {
+        font-size: 18px;
+    }
+
+    .product-card__content {
+        padding: 8px;
+    }
+}
+
+/* === GENDER BADGE & NUEVOS EMPTY STATE === */
+
+.product-card__gender-badge--hombre {
+    background: rgba(43, 108, 176, 0.12);
+    color: #2b6cb0;
+    border: 1px solid rgba(43, 108, 176, 0.3);
+}
+
+.product-card__gender-badge--mujer {
+    background: rgba(213, 63, 140, 0.12);
+    color: #d53f8c;
+    border: 1px solid rgba(213, 63, 140, 0.3);
+}
+
+.product-card__gender-badge--unisex {
+    background: rgba(128, 90, 213, 0.12);
+    color: #805ad5;
+    border: 1px solid rgba(128, 90, 213, 0.3);
+}
+
+.no-results--nuevos {
+    background: linear-gradient(135deg, #181325 0%, #291b3b 100%);
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    color: #fff;
+    border-radius: 16px;
+    padding: 48px 24px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.no-results--nuevos .no-results__icon {
+    font-size: 44px;
+    margin-bottom: 12px;
+}
+
+.no-results--nuevos .no-results__text {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fef08a;
+    margin-bottom: 8px;
+}
+
+.no-results--nuevos .no-results__sub {
+    font-size: 15px;
+    color: #e2e8f0;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   OPTIMIZACIONES DE RENDIMIENTO MÓVIL
+   Reduce carga de GPU/CPU en iOS y Android para evitar lag.
+   ============================================================ */
+
+@media (max-width: 768px) {
+    /* Deshabilitar backdrop-filter costoso en móvil */
+    .header {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(255, 255, 255, 0.97);
+    }
+    .header.scrolled {
+        background: rgba(255, 255, 255, 0.99);
+    }
+
+    /* El difuminado de pantalla completa obliga a releer y difuminar lo que hay
+       debajo en cada frame. Con el lienzo de las partículas repintando 30
+       veces por segundo, esto solo resta render en un teléfono débil. */
+    .nav__overlay,
+    .novedades__overlay {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    /* Reducir transiciones en tarjetas */
+    .product-card {
+        transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .product-card:hover {
+        transform: none;
+    }
+    .product-card:hover .product-card__image img {
+        transform: none;
+    }
+
+    /* Imagen sin transición en móvil para evitar repaints */
+    .product-card__image img {
+        transition: none;
+    }
+
+    /* Simplificar animación de vista */
+    .view[data-active="true"] {
+        animation: viewFadeInMobile 0.25s ease both;
+    }
+
+    /* Canvas fijo: ANTES llevaba "contain: strict" aqui. El paint containment
+       obliga al compositor a tratar el canvas como capa aislada y en ese
+       regimen los murcielagos terminaban pintandose ENCIMA del texto de las
+       vistas (z=2 del canvas perdia contra el z=5 de las tarjetas). PC, que
+       no llevaba esta regla, siempre se vio bien. Sin contain el orden vuelve
+       al de la hoja base; el canvas ya cubre todo el viewport, asi que no
+       hacia falta. */
+
+    /* No forzar will-change en el header móvil */
+    .header {
+        will-change: auto;
+    }
+
+    /* Reducir complejidad de sombra en hover */
+    .product-card:hover {
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Scroll reveal sin delay en móvil para que aparezcan más rápido */
+    .product-card.reveal {
+        transition-delay: 0s !important;
+    }
+
+    /* Simplificar reveal */
+    .reveal {
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Contener vistas para evitar reflows.
+       OJO: NO usar "contain: layout" aqui. Layout containment crea un contexto de
+       apilado, y como el canvas de partículas es un <canvas> fijo en el <body>
+       (fuera de la vista), quedaba por encima de TODO el texto de las vistas:
+       los murciélagos se veían encima de las tarjetas de producto.
+       "contain: style" no crea contexto de apilado, asi que el orden queda:
+         escena (z=1) < partículas (z=2) < texto y tarjetas (z=5) */
+    .view {
+        contain: style;
+    }
+
+    /* Reducir padding del filtro */
+    .filter-panel {
+        padding: 14px;
+        margin: 0 0 20px;
+    }
+
+    /* 80px de aire arriba del footer es demasiado en un celu */
+    .footer {
+        padding-top: 48px;
+    }
+
+    .section__header {
+        margin-bottom: 32px;
+    }
+}
+
+@keyframes viewFadeInMobile {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* === DESACTIVAR ANIMACIONES PESADAS EN MÓVIL === */
+@media (max-width: 768px) {
+    /* Aura AI: backdrop-filter muy costoso en iOS */
+    .aura-launcher {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+    .aura-launcher__glow {
+        animation: none;
+        opacity: 0.5;
+    }
+
+    /* Decoraciones hero: las animaciones baratas (opacity/transform) se dejan
+       correr en movil para que el evento se vea igual de vivo que en PC. Las
+       costosas de rasterizado (filter) las recorta .perf-lite en eventos.css.
+       Ver tambien el bloque (hover:none) al final de este archivo. */
+    .hero__decos .hero-deco {
+        animation: none;
+    }
+    .hero__decos .hero-deco--pumpkin { animation: pumpkinGlowPulse 4s ease-in-out infinite alternate; }
+    .hero__decos .hero-deco--spider-hang { animation: spiderHangSmooth 7s ease-in-out infinite; }
+    .hero__decos .hero-deco--rose,
+    .hero__decos .hero-deco--amistad,
+    .hero__decos .hero-deco--floral { animation: decoSway 6s ease-in-out infinite; }
+
+    /* Sombra única en el botón WhatsApp */
+    .whatsapp-float {
+        box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    }
+
+    /* Quitar transform en hover de botones (táctil no tiene hover real) */
+    .btn:hover,
+    .product-card__details-btn:hover,
+    .featured-card__btn:hover,
+    .seasonal-section__more-btn:hover {
+        transform: none;
+    }
+
+    /* Modal backdrop simple */
+    .modal__overlay {
+        background: rgba(0, 0, 0, 0.75);
+    }
+}
+
+/* === OPTIMIZACIÓN ESPECÍFICA iOS / Touch devices === */
+@media (hover: none) and (pointer: coarse) {
+    /* Resplandor azul al tocar: sin esto, Android pinta un rectángulo gris feo
+       sobre cada elemento pulsable y iOS no da ninguna señal. */
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    [role="button"],
+    .product-card,
+    .nav__link,
+    .view-back,
+    .filter-select,
+    .search-bar__clear,
+    .modal__close,
+    .modal__action-btn,
+    .seasonal-section__more-btn,
+    .featured-card__btn,
+    .whatsapp-float,
+    .aura-launcher,
+    .aura-chip,
+    .aura-btn,
+    .aura-header__btn,
+    .aura-footer button {
+        -webkit-tap-highlight-color: rgba(201, 169, 110, 0.32);
+    }
+
+    /* Feedback de pulsación real. Antes todos los :hover (translateY, scale,
+       change de color) se anulaban en táctil sin poner nada en su lugar, así que
+       tocar una tarjeta no producía ninguna señal visible. */
+    .btn:active,
+    .product-card__details-btn:active,
+    .featured-card__btn:active,
+    .modal__action-btn:active,
+    .seasonal-section__more-btn:active,
+    .whatsapp-float:active,
+    .aura-launcher:active,
+    .aura-chip:active,
+    .aura-btn:active,
+    .aura-header__btn:active,
+    .aura-footer button:active {
+        transform: scale(0.96);
+        filter: brightness(0.92);
+        transition: transform 0.1s ease, filter 0.1s ease;
+    }
+
+    /* La tarjeta completa es clicable (abre el modal), necesita su propia señal */
+    .product-card:active {
+        transform: scale(0.985);
+        border-color: var(--color-primary);
+        box-shadow: var(--shadow-md);
+    }
+
+    .nav__link:active,
+    .view-back:active {
+        color: var(--color-primary);
+    }
+    .nav__link:active::after {
+        width: 100%;
+    }
+
+    .filter-select:active,
+    .search-bar__clear:active::before {
+        background: var(--color-primary);
+    }
+
+    /* En pantallas táctiles, los :hover no deben disparar transformaciones */
+    .product-card:hover {
+        transform: none;
+        box-shadow: var(--shadow-sm);
+        border-color: rgba(0, 0, 0, 0.04);
+    }
+    .btn:hover,
+    .product-card__details-btn:hover,
+    .modal__action-btn--whatsapp:hover,
+    .seasonal-section__more-btn:hover {
+        transform: none;
+    }
+
+    /* Las decoraciones de evento SÍ se animan en táctil: pumpkinGlowPulse,
+       spiderHangSmooth y decoSway solo animan opacity/transform, que el navegador
+       compone en GPU y no cuesta rasterizado. Antes se mataban todas con
+       animation:none, y por eso el evento se veía plano y sin vida frente al PC.
+       Las que sí rasterizan (las que animan filter: drop-shadow) quedan cubiertas
+       por .perf-lite en eventos.css. */
+    .hero-deco {
+        animation: none;
+    }
+    /* .perf-lite se agrega en <html> por js/animaciones.js */
+    .hero-deco--pumpkin { animation: pumpkinGlowPulse 4s ease-in-out infinite alternate; }
+    .hero-deco--spider-hang { animation: spiderHangSmooth 7s ease-in-out infinite; }
+    .hero-deco--rose,
+    .hero-deco--amistad,
+    .hero-deco--floral { animation: decoSway 6s ease-in-out infinite; }
+
+    /* Quitar blur del header en iOS para mejorar FPS en modo normal, pero respetar eventos */
+    .header:not(.event-themed) {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: rgba(255, 255, 255, 0.98) !important;
+    }
+
+    /* Desactivar el pulso del botón de IA en táctil */
+    .aura-launcher__glow {
+        animation: none !important;
+        opacity: 0.4;
+    }
+
+    /* Deshabilitar scroll-behavior smooth en iOS para evitar jank */
+    html {
+        scroll-behavior: auto;
+    }
+
+    /* Transiciones mínimas en toda la UI táctil */
+    .product-card,
+    .product-card__image img,
+    .btn,
+    .nav__link,
+    .modal__close {
+        transition-duration: 0.1s !important;
+    }
+
+    /* Aura window sin backdrop blur en iOS */
+    .aura-window,
+    .aura-footer,
+    .aura-header {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+}
+
+/* =========================================================
+   BUSCADOR DEL HERO
+   Aparece en el inicio para no tener que meterse a otra
+   seccion a buscar. Pensado para escritorio, celular e iOS.
+   ========================================================= */
+.hero-search {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    margin: 0 0 32px;
+    z-index: 20;
+}
+
+.hero-search__icon {
+    position: absolute;
+    left: 19px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: rgba(255, 255, 255, 0.62);
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.hero-search__input {
+    width: 100%;
+    height: 52px;
+    padding: 0 50px 0 52px;
+    /* 16px es el minimo en iOS: con menos Safari hace zoom al enfocar */
+    font-size: 16px;
+    font-family: var(--font-body);
+    color: #fff;
+    /* Vidrio esmerilado: translucido Y con desenfoque del fondo (blur). Con
+       solo translucidez se veian las ventanas encendidas de la mansion de
+       Halloween detras del campo, nítidas, y por eso se volvio opaco; el
+       desenfoque las convierte en un brillo difuso detras del cristal, que
+       es como se ve una luciérnaga tras un vidrio esmerilado. */
+    background: rgba(28, 22, 42, 0.46);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(18px) saturate(1.35);
+    -webkit-backdrop-filter: blur(18px) saturate(1.35);
+    border-radius: 999px;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hero-search__input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.hero-search__input:focus {
+    border-color: var(--event-accent, var(--color-primary));
+    background: rgba(28, 22, 42, 0.6);
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.1);
+}
+
+/* Navegadores sin desenfoque de fondo (Android antiguo): fondo mas denso
+   para que el texto del campo siga siendo legible sin el truco del vidrio. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .hero-search__input {
+        background: rgba(24, 19, 36, 0.88);
+    }
+    .hero-search__input:focus {
+        background: rgba(24, 19, 36, 0.94);
+    }
+}
+
+/* iOS pone su propia X: se oculta porque hay un boton propio */
+.hero-search__input::-webkit-search-cancel-button,
+.hero-search__input::-webkit-search-decoration {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+.hero-search__clear {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.14);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.hero-search__clear[hidden] {
+    display: none;
+}
+
+.hero-search__clear:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.24);
+}
+
+/* === Lista de resultados === */
+.hero-search__results {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    max-height: 340px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    background: rgba(16, 13, 24, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+    z-index: 30;
+}
+
+.hero-search__results[hidden] {
+    display: none;
+}
+
+.hero-search__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 14px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: left;
+    color: #fff;
+    font-family: var(--font-body);
+    cursor: pointer;
+}
+
+.hero-search__item:last-child {
+    border-bottom: none;
+}
+
+.hero-search__item:hover,
+.hero-search__item.is-active {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.hero-search__thumb {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-search__info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.hero-search__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hero-search__brand {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.62);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hero-search__price {
+    flex: 0 0 auto;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--event-accent, var(--color-primary));
+    white-space: nowrap;
+}
+
+.hero-search__empty {
+    padding: 18px 16px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.68);
+    text-align: center;
+}
+
+.hero-search__count {
+    padding: 9px 14px;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+    background: rgba(255, 255, 255, 0.04);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* === Celular y tablet === */
+@media (max-width: 768px) {
+    .hero-search {
+        /* No se pone max-width: 100% porque en tablet (768px) el campo se
+           estiraba a 690px y dominaba la pantalla. Con el max-width de 440px
+           de la regla base, en el celular toma el ancho del contenido. */
+        margin: 0 0 24px;
+    }
+
+    /* El hero centra su contenido verticalmente, asi que al agregar el
+       buscador el bloque subia y el distintivo quedaba pegado al menu. Con
+       este relleno el contenido vuelve a arrancar donde estaba, y lo que
+       crece es hacia abajo (tarjeta y decoraciones). */
+    .hero__grid {
+        padding-top: 72px;
+    }
+
+
+    .hero-search__input {
+        height: 50px;
+        padding: 0 46px 0 48px;
+    }
+
+    .hero-search__icon {
+        left: 16px;
+    }
+
+    .hero-search__clear {
+        right: 12px;
+    }
+
+    /* En el celular la lista se abre HACIA ARRIBA: asi queda por encima del
+       teclado de iOS y de Android, que ocupa la parte de abajo de la
+       pantalla y taparia la mitad de los resultados. El alto esta acotado
+       para que la lista nunca llegue a meterse debajo del menu. */
+    .hero-search__results {
+        top: auto;
+        bottom: calc(100% + 10px);
+        max-height: min(46vh, 300px);
+    }
+
+    .hero-search__thumb {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+    }
+}
+
+/* === iOS: sin zoom al enfocar y sin el menu contextual del input === */
+@supports (-webkit-touch-callout: none) {
+    .hero-search__input {
+        /* Safari ignora font-size menor a 16px y hace zoom al enfocar */
+        font-size: 16px;
+        -webkit-user-select: text;
+        user-select: text;
+    }
+}
