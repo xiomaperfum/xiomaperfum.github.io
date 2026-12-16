@@ -1,6 +1,6 @@
 # Xioma Perfum
 
-Página web de Xioma Perfum — perfumes originales para hombre, mujer y unisex.
+Página web de Xioma Perfum — fragancias para hombre, mujer y unisex.
 Domicilios en Manizales, Villamaría y Neira, y envíos a todo Colombia.
 
 Sitio publicado en: https://xiomaperfum.github.io

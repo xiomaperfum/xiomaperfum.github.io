@@ -44,7 +44,7 @@ var AuraIA = (function() {
         // Envíos y tienda
         envios: "📍 En **Xioma Perfum** realizamos entregas rápidas a domicilio en **Manizales, Villamaría y Neira**, y despachos seguros a toda Colombia coordinados directamente por WhatsApp.",
         pedidos: "💳 Para gestionar tu pedido o apartar tu fragancia, puedes presionar el botón **'Pedir por WhatsApp'** en cualquiera de nuestras recomendaciones o escribirnos directamente al **+57 317 764 5240**. Aceptamos transferencias Bancolombia, Nequi, Daviplata y envíos nacionales.",
-        originalidad: "✨ Todas nuestras fragancias son **100% originales, selladas y garantizadas** en su caja original, importadas directamente de las casas perfumeras más prestigiosas del mundo árabe y de diseñador."
+        originalidad: "ℹ️ Las fragancias de nuestro catálogo **no son productos originales de las marcas**. Si tienes dudas sobre alguna, escríbenos por WhatsApp antes de comprar."
     };
 
     // === DICCIONARIOS DE INTENCIONES Y SINÓNIMOS ===
@@ -2209,10 +2209,10 @@ var AuraIA = (function() {
             return {
                 type: 'text',
                 content: "🎁 **Presentación y Empaque de Nuestras Fragancias:**\n\n" +
-                         (prodEmp ? "**" + prodEmp.nombre + "** viene en su caja original sellada de fábrica, con atomizador de lujo incluido. " : "") +
+                         (prodEmp ? "**" + prodEmp.nombre + "** viene en caja, con atomizador incluido. " : "") +
                          "Cada fragancia de Xioma Perfum llega:\n\n" +
-                         "• 📦 **Caja original sellada de fábrica** — sin abrir, con todos sus sellos de seguridad.\n" +
-                         "• ✨ **Atomizador de lujo incluido** — presentación premium lista para regalar.\n" +
+                         "• 📦 **En caja** — no es un producto original de la marca.\n" +
+                         "• ✨ **Atomizador incluido** — presentación lista para regalar.\n" +
                          "• 🛡️ **Protección de burbuja** — las botellas van empacadas en caja rígida protectora para envíos.\n" +
                          "• 🎀 **Para regalos especiales:** si deseas lazo o tarjeta de regalo adicional, indícalo al hacer tu pedido por WhatsApp y con gusto lo coordinamos.\n\n" +
                          "¿Deseas hacer tu pedido ahora o consultar alguna fragancia específica?"
@@ -2242,7 +2242,7 @@ var AuraIA = (function() {
                 type: 'text',
                 content: "🌿 **Fragancias para Piel Sensible o Reactiva:**\n\n" +
                          "Entendemos tu preocupación. Algunos consejos importantes:\n\n" +
-                         "• ✅ **Todas nuestras fragancias son originales** — las fórmulas originales de las casas perfumeras son creadas con estándares internacionales de seguridad dérmica (IFRA).\n" +
+                         "• ⚠️ **Ten en cuenta:** nuestras fragancias no son productos originales de las marcas, así que no podemos asegurarte que su fórmula o sus ingredientes sean los mismos. Haz primero una prueba en una zona pequeña de la piel.\n" +
                          "• 💧 **¿Tienes piel muy sensible?** Te recomendamos aplicar el perfume **sobre la ropa** (en especial la interna como la camiseta) en lugar de directamente en la piel — tendrás todo el aroma sin contacto dérmico.\n" +
                          "• 🌸 **Familias más suaves:** Las fragancias **florales**, **cítricas** y **acuáticas** tienden a ser las más toleradas por pieles reactivas, a diferencia de las muy especiadas u orientales pesadas.\n" +
                          "• ⚠️ **Alergia confirmada:** Si tienes alergia médica a ingredientes específicos (como el almizcle o las maderas), consúltalo con tu médico antes de comprar.\n\n" +
@@ -2321,10 +2321,10 @@ var AuraIA = (function() {
         ])) {
             return {
                 type: 'text',
-                content: "🛡️ **¡Totalmente seguras y 100% garantizadas!**\n\n" +
-                         "En **Xioma Perfum** tu compra y tu dinero están completamente protegidos:\n\n" +
+                content: "🛡️ **Así funciona tu compra:**\n\n" +
+                         "En **Xioma Perfum** te acompañamos durante todo el proceso:\n\n" +
                          "• **Atención 1 a 1 y transparencia:** Todo el proceso de compra se atiende directamente vía WhatsApp con un asesor real que te envía fotos y videos reales de tu perfume antes del despacho.\n" +
-                         "• **100% Originales y sellados:** Cada fragancia viene en su caja original sellada de fábrica con batch code y sello de garantía.\n" +
+                         "• **Información clara:** nuestras fragancias no son productos originales de las marcas.\n" +
                          "• **Entregas locales y a nivel nacional:** En **Manizales, Villamaría y Neira** realizamos entregas el mismo día con opción de pago contraentrega en áreas autorizadas, y despachos seguros a toda Colombia coordinados directamente por WhatsApp.\n\n" +
                          "¿Qué perfume te gustaría consultar o pedir hoy con total tranquilidad? ✨"
             };
@@ -2337,7 +2337,7 @@ var AuraIA = (function() {
                 content: "📦 **Garantía Total de Envío y Satisfacción:**\n\n" +
                          "• **Empaque blindado:** Todos nuestros envíos van en cajas rígidas con protección de burbuja de alta densidad.\n" +
                          "• **Seguro de transporte:** Si el paquete sufriera cualquier daño o rotura durante el transporte por la transportadora, te realizamos la reposición inmediata de tu botella sin costo adicional.\n" +
-                         "• **Garantía de sellado:** Recibes tu perfume totalmente nuevo y sellado de fábrica.\n\n" +
+                         "• **Producto nuevo:** Recibes tu perfume nuevo, en su caja.\n\n" +
                          "Tu tranquilidad y satisfacción son nuestra máxima prioridad. ¿Deseas consultar alguna fragancia?"
             };
         }
@@ -2608,10 +2608,9 @@ var AuraIA = (function() {
         if (containsAny(text, ['originales', 'original', 'replica', 'replicas', 'copia', 'copias', 'garantia', 'sellado', 'sellados', 'autentico', 'autenticos', 'son originales', 'es original', 'batch code', 'procedencia'])) {
             return {
                 type: 'text',
-                content: "✨ **Garantía de Autenticidad 100% Xioma Perfum:**\n\n" +
-                         "• Todas nuestras fragancias son **100% originales, selladas de fábrica y garantizadas** en su empaque y caja de lujo original.\n" +
-                         "• Trabajamos con importación directa de las casas perfumeras más prestigiosas del mundo árabe y de diseñador (Lattafa, Afnan, Armaf, Maison Alhambra, etc.).\n" +
-                         "• **Cero réplicas:** Solo calidad premium y total fijación en piel.\n\n" +
+                content: "ℹ️ **Sobre nuestras fragancias:**\n\n" +
+                         "• **No son productos originales de las marcas.**\n" +
+                         "• Antes de comprar puedes pedirnos por WhatsApp fotos y videos reales del perfume.\n\n" +
                          "¿Hay algún perfume en especial que quieras consultar?"
             };
         }
@@ -2622,8 +2621,8 @@ var AuraIA = (function() {
             return {
                 type: 'text',
                 content: "🍾 **Presentaciones y Tamaños:**\n\n" +
-                         (currP ? "• **" + currP.nombre + "** viene en su presentación completa sellada de fábrica (habitualmente de 100 ml con atomizador de lujo).\n\n" : "") +
-                         "• Nuestro catálogo principal cuenta con botellas completas y selladas de 100 ml / 80 ml / 50 ml según la casa perfumera.\n" +
+                         (currP ? "• **" + currP.nombre + "** viene en su presentación completa (habitualmente de 100 ml con atomizador).\n\n" : "") +
+                         "• Nuestro catálogo principal cuenta con botellas completas de 100 ml / 80 ml / 50 ml según la referencia.\n" +
                          "• Para disponibilidad de decants o tamaños específicos, puedes consultarnos directamente al WhatsApp.\n\n" +
                          "¿Deseas verificar la disponibilidad de alguna fragancia?"
             };
@@ -2803,7 +2802,7 @@ var AuraIA = (function() {
                     return {
                         type: 'recommendation',
                         content: "💎 **Sí, esos ya son las opciones más accesibles de nuestro catálogo** con esa calidad y duración. " +
-                                 "El precio desde **" + priceFmt(cheapestShown) + "** incluye una fragancia completamente original, sellada y con altísima fijación en piel.\n\n" +
+                                 "El precio desde **" + priceFmt(cheapestShown) + "** corresponde a una fragancia en presentación completa.\n\n" +
                                  "Si buscas algo con un tope de precio específico, dímelo y ajusto la búsqueda ✨",
                         products: shownProducts.slice(0, 3)
                     };
@@ -2828,7 +2827,7 @@ var AuraIA = (function() {
                 return {
                     type: 'recommendation',
                     content: "💰 **Las opciones más económicas" + (genderFilter ? (' para ' + genderFilter) : '') + " de nuestro catálogo:**\n\n" +
-                             "Son fragancias 100% originales con excelente calidad y duración a precio accesible:\n",
+                             "Son fragancias con excelente calidad y duración a precio accesible:\n",
                     products: topCheap
                 };
             }
